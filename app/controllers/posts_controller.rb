@@ -1,9 +1,9 @@
-
 class PostsController < ApplicationController
   before_action :set_post, only: %i[show edit update destroy]
 
   def index
     @posts = Post.all
+    render json: @posts
   end
 
   def show
@@ -16,7 +16,7 @@ class PostsController < ApplicationController
   def create
     @post = Post.new(post_params)
     if @post.save
-      redirect_to @post, notice: 'Post was successfully created.'
+      redirect_to @post
     else
       render :new, status: :unprocessable_entity
     end
@@ -27,7 +27,7 @@ class PostsController < ApplicationController
 
   def update
     if @post.update(post_params)
-      redirect_to @post, notice: 'Post was successfully updated.'
+      render json: @post, notice: 'Post was successfully updated'
     else
       render :edit, status: :unprocessable_entity
     end
