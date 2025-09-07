@@ -1,5 +1,3 @@
-# spec/student/users_request_spec.rb
-# Write your request specs for Users here.
 RSpec.describe 'Users', type: :request do
   let(:user) { FactoryBot.create(:user) }
 
@@ -18,10 +16,11 @@ RSpec.describe 'Users', type: :request do
 
   describe 'POST/create' do
     it 'creates a user' do
-      post users_path, params: { user: { name: 'Scooby Doo', email: 'Scoobydoo@example.com' } }
-      expect(response).to have_http_status(:created).or have_http_status(:ok)
-      json = JSON.parse(response.body)
-      expect(json['name']).to eq('Scooby Doo')
+      post users_path, params: { user: { name: 'Scooby Doo', email: 'shaggy@example.com' } }
+      expect(response).to have_http_status(:found)
+      follow_redirect!
+
+      expect(response.body).to include('Scooby Doo')
     end
   end
 
@@ -38,5 +37,18 @@ RSpec.describe 'Users', type: :request do
       expect(response).to have_http_status(:ok)
     end
   end
+
+  describe 'PATCH /users/:id' do
+    it 'update a user' do
+      patch user_path(user), params: { user: { name: 'Daphine' } }
+      expect(response).to have_http_status(:ok)
+    end
+  end
+
+  describe 'DELETE/user/:id' do
+    it 'destroy a user' do
+      delete user_path(user)
+      expect(response).to have_http_status(:redirect)
+    end
+  end
 end
-# Use describe and it blocks as shown in the lessons.

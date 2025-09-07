@@ -1,5 +1,3 @@
-# spec/student/user_spec.rb
-# Write your model specs for the User model here.
 RSpec.describe User, type: :model do
   subject(:user) { FactoryBot.build(:user) }
 
@@ -17,9 +15,8 @@ RSpec.describe User, type: :model do
   end
 
   it 'is invalid without a email' do
-    user = FactoryBot.build(:user, email: nil)
+    user.email = nil
     expect(user).not_to be_valid
     expect(user.errors[:email]).to include("can't be blank")
   end
 end
-# Use describe and it blocks as shown in the lessons.

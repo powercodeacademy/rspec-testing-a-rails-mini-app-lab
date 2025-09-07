@@ -35,6 +35,13 @@ RSpec.configure do |config|
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
   config.before(:each, type: :system) do
     User.destroy_all
+    Post.destroy_all
+    driven_by :rack_test
+  end
+
+  config.before(:each, type: :request) do
+    User.destroy_all
+    Post.destroy_all
   end
 
   config.fixture_paths = [
