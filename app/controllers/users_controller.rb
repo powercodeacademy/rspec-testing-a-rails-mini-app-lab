@@ -1,4 +1,3 @@
-
 class UsersController < ApplicationController
   before_action :set_user, only: %i[show edit update destroy]
 
@@ -16,9 +15,9 @@ class UsersController < ApplicationController
   def create
     @user = User.new(user_params)
     if @user.save
-      redirect_to @user, notice: 'User was successfully created.'
+      render json: @user, status: :created
     else
-      render :new, status: :unprocessable_entity
+      render json: @user.errors, status: :unprocessable_entity
     end
   end
 
