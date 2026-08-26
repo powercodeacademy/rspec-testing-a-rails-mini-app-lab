@@ -1,4 +1,33 @@
-# spec/student/user_spec.rb
-# Write your model specs for the User model here.
+require 'rails_helper'
 
-# Use describe and it blocks as shown in the lessons.
+RSpec.describe User, type: :model do
+  describe 'validations' do
+    subject { FactoryBot.build(:user) }
+
+    it 'is valid with a name and email' do
+      expect(subject).to be_valid
+    end
+
+    it 'is invalid without a name' do
+      subject.name = nil
+      expect(subject).not_to be_valid
+      expect(subject.errors[:name]).to include("can't be blank")
+    end
+
+    it 'is invalid with a duplicate email' do
+      FactoryBot.create(:user, email: subject.email)
+      expect(subject).not_to be_valid
+      expect(subject.errors[:email]).to include('has already been taken')
+    end
+  end
+
+  describe 'associations' do
+    it 'has many posts' do
+      user = FactoryBot.create(:user)
+      post1 = FactoryBot.create(:post, user: user)
+      post2 = FactoryBot.create(:post, user: user)
+
+      expect(user.posts).to include(post1, post2)
+    end
+  end
+end
