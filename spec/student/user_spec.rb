@@ -8,13 +8,13 @@ RSpec.describe User, type: :model do
       expect(subject).to be_valid
     end
 
-    it 'is invalid without a name' do
+    it 'validates the presence of name' do
       subject.name = nil
       expect(subject).not_to be_valid
       expect(subject.errors[:name]).to include("can't be blank")
     end
 
-    it 'is invalid with a duplicate email' do
+    it 'validates the uniqueness of email' do
       FactoryBot.create(:user, email: subject.email)
       expect(subject).not_to be_valid
       expect(subject.errors[:email]).to include('has already been taken')
@@ -22,7 +22,7 @@ RSpec.describe User, type: :model do
   end
 
   describe 'associations' do
-    it 'has many posts' do
+    it 'has_many :posts' do
       user = FactoryBot.create(:user)
       post1 = FactoryBot.create(:post, user: user)
       post2 = FactoryBot.create(:post, user: user)

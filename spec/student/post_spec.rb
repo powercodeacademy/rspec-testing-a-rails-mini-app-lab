@@ -8,13 +8,13 @@ RSpec.describe Post, type: :model do
       expect(post).to be_valid
     end
 
-    it 'is invalid without a title' do
+    it 'validates the presence of title' do
       post.title = nil
       expect(post).not_to be_valid
       expect(post.errors[:title]).to include("can't be blank")
     end
 
-    it 'is invalid without a body' do
+    it 'validates the presence of body' do
       post.body = nil
       expect(post).not_to be_valid
       expect(post.errors[:body]).to include("can't be blank")
@@ -22,7 +22,7 @@ RSpec.describe Post, type: :model do
   end
 
   describe 'associations' do
-    it 'belongs to a user' do
+    it 'belongs_to :user' do
       user = FactoryBot.create(:user)
       post = FactoryBot.create(:post, user: user)
 
