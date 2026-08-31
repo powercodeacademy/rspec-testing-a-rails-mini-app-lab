@@ -1,4 +1,20 @@
-# spec/student/post_spec.rb
-# Write your model specs for the Post model here.
+require "rails_helper"
 
-# Use describe and it blocks as shown in the lessons.
+RSpec.describe Post, type: :model do
+  let(:user) { FactoryBot.create(:user) }
+  let(:post) { FactoryBot.build(:post, user: user) }
+
+  it { should belong_to(:user) }
+
+  it "validates presence of title" do
+    post.title = nil
+
+    expect(post).not_to be_valid
+  end
+
+  it "validates presence of body" do
+    post.body = nil
+
+    expect(post).not_to be_valid
+  end
+end
