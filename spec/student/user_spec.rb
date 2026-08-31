@@ -1,4 +1,19 @@
-# spec/student/user_spec.rb
-# Write your model specs for the User model here.
+require "rails_helper"
 
-# Use describe and it blocks as shown in the lessons.
+RSpec.describe User, type: :model do
+  let(:user) { FactoryBot.build(:user) }
+
+  it { should have_many(:posts).dependent(:destroy) }
+
+  it "validates presence of name" do
+    user.name = nil
+
+    expect(user).not_to be_valid
+  end
+
+  it "validates presence of email" do
+    user.email = nil
+
+    expect(user).not_to be_valid
+  end
+end
